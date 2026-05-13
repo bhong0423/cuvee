@@ -247,167 +247,132 @@
     text-transform:uppercase;
   }
 
-  /* ── GRID ── */
-  .wines-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
-    gap:1px;
-    background:var(--border);
+  /* ── WINE LIST ── */
+  .wine-list {
     border:1px solid var(--border);
-    margin-top:22px;
+    margin-top:18px;
   }
 
-  /* ── CARDS ── */
-  .wine-card {
+  /* ── ROW ── */
+  .wine-row {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:0 12px;
+    padding:9px 16px;
     background:var(--surface);
-    border:none;
-    border-radius:0;
-    padding:22px 24px 18px;
+    border-bottom:1px solid var(--border-soft);
     cursor:pointer;
-    transition:background 0.15s;
+    transition:background 0.12s;
     position:relative;
-    overflow:hidden;
   }
-  /* Architectural diagonal accent — like the cross-lines in icon */
-  .wine-card::before {
-    content:'';
-    position:absolute;
-    top:0; right:0;
-    width:40px; height:40px;
-    background:linear-gradient(225deg, var(--bg-2) 50%, transparent 50%);
-    transition:all 0.2s;
-  }
-  .wine-card:hover { background:var(--bg); }
-  .wine-card:hover::before { width:50px; height:50px; }
-  .wine-card.expanded {
+  .wine-row:last-child { border-bottom:none; }
+  .wine-row:hover { background:var(--bg); }
+  .wine-row.expanded {
     background:var(--surface);
-    box-shadow:inset 3px 0 0 var(--bronze);
+    border-left:3px solid var(--bronze);
+    padding-left:13px;
   }
-  .wine-card.expanded::before { display:none; }
 
-  .card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
+  .row-vintage {
+    font-family:'Cormorant Garamond',serif;
+    font-size:13px; font-style:italic;
+    color:var(--muted); min-width:36px; flex-shrink:0;
+  }
+  .row-name { flex:1; min-width:0; }
+  .row-producer {
+    font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted-2); line-height:1.2; font-weight:400;
+  }
+  .row-wine {
+    font-size:13px; font-weight:400; color:var(--text);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .row-special {
+    display:inline-block; width:5px; height:5px;
+    background:var(--bronze); border-radius:50%;
+    margin-left:5px; vertical-align:middle; position:relative; top:-1px;
+  }
+  .row-region {
+    font-size:11px; color:var(--muted-2); font-style:italic;
+    font-family:'Cormorant Garamond',serif;
+    min-width:110px; max-width:160px; flex-shrink:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .row-drink {
+    font-size:11px; color:var(--muted); font-style:italic;
+    font-family:'Cormorant Garamond',serif;
+    min-width:90px; flex-shrink:0; white-space:nowrap;
+  }
+  .row-controls { display:flex; align-items:center; gap:5px; flex-shrink:0; }
+  .row-qty-btn {
+    width:20px; height:20px; border:1px solid var(--border);
+    background:transparent; color:var(--muted); border-radius:0;
+    cursor:pointer; font-size:14px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.12s; font-family:'DM Sans',sans-serif;
+  }
+  .row-qty-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .row-qty-num {
+    font-size:12px; color:var(--text); min-width:14px;
+    text-align:center; font-family:'Cormorant Garamond',serif;
+  }
+  .row-remove {
+    width:22px; height:22px; border:none; background:transparent;
+    color:var(--muted-2); cursor:pointer; font-size:12px; line-height:1;
+    border-radius:0; transition:color 0.12s; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; padding:0;
+  }
+  .row-remove:hover { color:var(--accent-light); }
+
+  /* badge – shared with preview modal */
+  .wine-badge {
+    font-size:8px; letter-spacing:1.6px; text-transform:uppercase;
+    padding:2px 7px; border-radius:0; font-weight:500;
+    border:1px solid currentColor; opacity:0.7; flex-shrink:0;
+  }
+
+  /* preview modal vintage ghost */
   .wine-vintage {
     font-family:'Cormorant Garamond',serif;
-    font-size:52px;
-    color:var(--text);
-    opacity:0.07;
-    line-height:1;
-    font-style:italic;
-    font-weight:600;
-    letter-spacing:-2px;
-    position:absolute;
-    right:16px;
-    top:12px;
+    font-size:52px; color:var(--text); opacity:0.07;
+    line-height:1; font-style:italic; font-weight:600;
+    letter-spacing:-2px; position:absolute; right:16px; top:12px;
     pointer-events:none;
   }
-  .wine-badge {
-    font-size:8px;
-    letter-spacing:1.8px;
-    text-transform:uppercase;
-    padding:3px 8px;
-    border-radius:0;
-    font-weight:500;
-    border:1px solid currentColor;
-    opacity:0.7;
-  }
-  .badge-cab { background:transparent; color:#5a1020; }
+  .badge-cab   { background:transparent; color:#5a1020; }
   .badge-pinot { background:transparent; color:#3a2848; }
   .badge-chard { background:transparent; color:#6a5010; }
   .badge-blend { background:transparent; color:#2a3e5a; }
 
-  .wine-producer {
-    font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
-    color:var(--muted); margin-bottom:4px; font-weight:500;
-  }
-  .wine-name {
-    font-family:'Cormorant Garamond',serif;
-    font-size:19px; color:var(--text);
-    line-height:1.25; margin-bottom:5px;
-    font-weight:400; max-width:85%;
-  }
-  .special-dot {
-    display:inline-block; width:4px; height:4px; border-radius:50%;
-    background:var(--bronze); margin-left:6px;
-    vertical-align:middle; margin-bottom:2px;
-  }
-  .wine-region-tag {
-    font-size:11px; color:var(--muted); font-weight:300;
-    font-style:italic; font-family:'Cormorant Garamond',serif;
-  }
-  .card-footer { display:flex; align-items:center; gap:8px; margin-top:14px; }
-  .card-footer .drink-pill { flex:1; }
-  .card-remove-btn {
-    width:24px; height:24px; border-radius:0;
-    border:1px solid var(--border);
-    background:none; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    color:var(--muted-2); transition:all 0.15s; flex-shrink:0;
-  }
-  .card-remove-btn:hover { border-color:#cc3333; color:#cc3333; }
-  .drink-pill {
-    font-size:11px; color:var(--muted);
-    font-style:italic; font-family:'Cormorant Garamond',serif;
-  }
-  .expand-icon { color:var(--muted-2); font-size:10px; transition:transform 0.3s; line-height:1; }
-  .wine-card.expanded .expand-icon { transform:rotate(180deg); }
-
-  /* ── EXPANDED ── */
+  /* ── EXPANDED DETAIL PANEL ── */
   .wine-details {
-    max-height:0; overflow:hidden;
-    transition:max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
-    opacity:0;
+    width:100%; display:none;
+    border-top:1px solid var(--border-soft);
+    padding:16px 0 8px; margin-top:8px;
   }
-  .wine-card.expanded .wine-details { max-height:900px; opacity:1; margin-top:20px; }
-  .detail-divider { height:1px; background:var(--border-soft); margin-bottom:18px; }
+  .wine-row.expanded .wine-details { display:block; }
+  .detail-divider { height:1px; background:var(--border-soft); margin-bottom:16px; }
   .detail-label {
     font-size:8px; letter-spacing:2.5px; text-transform:uppercase;
     color:var(--muted-2); margin-bottom:8px; font-weight:500;
   }
-  .detail-text { font-size:13px; line-height:1.9; color:var(--text-2); margin-bottom:18px; }
-  .ratings-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  .detail-text { font-size:13px; line-height:1.9; color:var(--text-2); margin-bottom:16px; }
+  .ratings-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
   .rating-chip {
     display:flex; align-items:baseline; gap:6px;
-    background:var(--gold-bg);
-    border-radius:0; padding:6px 12px;
-    border-left:2px solid var(--bronze);
+    background:var(--gold-bg); border-radius:0;
+    padding:6px 12px; border-left:2px solid var(--bronze);
   }
-  .rating-score { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--accent); font-weight:600; }
+  .rating-score { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--accent); font-weight:600; }
   .rating-source { font-size:9px; color:var(--muted); font-weight:400; letter-spacing:0.5px; }
   .drink-row {
     display:flex; align-items:center; gap:10px;
-    padding-top:14px; border-top:1px solid var(--border-soft);
+    padding-top:12px; border-top:1px solid var(--border-soft);
   }
   .drink-label { font-size:8px; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted-2); font-weight:500; }
-  .drink-range { font-family:'Cormorant Garamond',serif; font-size:15px; color:var(--text); font-style:italic; }
+  .drink-range { font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--text); font-style:italic; }
 
-  /* qty stepper on cards */
-  .card-qty { display:flex; align-items:center; gap:7px; margin-top:10px; }
-  .card-qty-label { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted-2); font-weight:500; }
-  .card-qty-controls { display:flex; align-items:center; gap:6px; }
-  .card-qty-btn {
-    width:22px; height:22px; border-radius:0;
-    border:1px solid var(--border);
-    background:none; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    color:var(--muted); font-size:13px; line-height:1;
-    transition:all 0.15s;
-  }
-  .card-qty-btn:hover { border-color:var(--accent); color:var(--accent); }
-  .card-qty-num {
-    font-size:15px; font-weight:400; min-width:20px;
-    text-align:center; font-family:'Cormorant Garamond',serif;
-  }
-  .delete-btn {
-    display:flex; align-items:center; gap:5px;
-    background:none; border:1px solid var(--border);
-    color:var(--muted); font-family:'DM Sans',sans-serif;
-    font-size:10px; font-weight:400;
-    padding:5px 12px; border-radius:0;
-    cursor:pointer; transition:all 0.15s;
-    margin-top:12px; letter-spacing:0.5px;
-    text-transform:uppercase;
-  }
-  .delete-btn:hover { border-color:#cc3333; color:#cc3333; }
 
   /* ── MAP ── */
   .map-panel { padding:40px 52px 80px; }
@@ -1000,15 +965,11 @@
     .section-header { margin-bottom: 14px; padding-bottom: 10px; }
     .section-title { font-size: 16px; }
 
-    /* ── WINE CARDS ── */
-    .wines-grid { grid-template-columns: 1fr; gap: 8px; }
-    .wine-card { padding: 16px 16px; border-radius: 8px; }
-    .wine-vintage { font-size: 26px; }
-    .wine-name { font-size: 15px; }
-    .card-qty-wrap { gap: 6px; }
-    .card-qty-btn { width: 28px; height: 28px; font-size: 16px; }
-    .card-qty-num { font-size: 14px; min-width: 22px; }
-    .card-remove-btn { width: 28px; height: 28px; }
+    /* ── WINE ROWS (mobile) ── */
+    .wine-list { margin-top: 12px; }
+    .wine-row { padding: 10px 14px; gap: 0 8px; }
+    .row-region, .row-drink { display: none; }
+    .row-qty-btn { width: 26px; height: 26px; }
 
     /* ── WISHLIST ── */
     .wishlist-intro { flex-direction: column; gap: 10px; align-items: flex-start; padding: 16px 0 12px; }
@@ -1188,7 +1149,7 @@
         <span class="section-range">2025 – 2027</span>
         <span class="section-count" id="count-now"></span>
       </div>
-      <div class="wines-grid" id="grid-now"></div>
+      <div class="wine-list" id="grid-now"></div>
     </div>
     <div class="window-section" id="section-mid">
       <div class="section-header">
@@ -1197,7 +1158,7 @@
         <span class="section-range">2027 – 2030</span>
         <span class="section-count" id="count-mid"></span>
       </div>
-      <div class="wines-grid" id="grid-mid"></div>
+      <div class="wine-list" id="grid-mid"></div>
     </div>
     <div class="window-section" id="section-long">
       <div class="section-header">
@@ -1206,7 +1167,7 @@
         <span class="section-range">2030 – 2040+</span>
         <span class="section-count" id="count-long"></span>
       </div>
-      <div class="wines-grid" id="grid-long"></div>
+      <div class="wine-list" id="grid-long"></div>
     </div>
   </div>
 </div>
@@ -1560,26 +1521,42 @@
 </div>
 
 <script>
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function uid() { return crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2); }
+
+function validateWineAI(o) {
+  const types = ['cab','pinot','chard','blend'], windows = ['now','mid','long'];
+  return o && typeof o === 'object'
+    && typeof o.producer === 'string' && o.producer.length > 0
+    && typeof o.name === 'string' && o.name.length > 0
+    && types.includes(o.type)
+    && windows.includes(o.window);
+}
+
 // ─── DATA ───────────────────────────────────────────────────────────────────
 let wines = [
-  {vintage:2023,producer:"Littorai",name:"B.A. Thieriot Vineyard Chardonnay",region:"Sonoma Coast",window:"mid",type:"chard",badge:"Chardonnay",background:"Perched on a ridge 350 meters above Occidental, B.A. Thieriot is a cool, high-elevation site farmed organically and biodynamically with no irrigation — very low yields, intensely concentrated fruit. Ted Lemon founded Littorai in 1993 after training at Domaine Guy Roulot in Meursault; his Chardonnays are benchmarks for precision and terroir expression in California. Available only direct from the winery and on the mailing list.",notes:"Understated and elegant with subtle aromas of pear blossom, lychee, and yellow rose. More linear and acid-driven than other vintages — savory, saline, and umami on the palate with a mouthwatering, long finish. Bracing energy and purity. A wine that rewards patience.",ratings:[{score:"96",source:"Wine Advocate"}],drink:"2025 – 2033",qty:1},
-  {vintage:2022,producer:"Far Niente",name:"Cave Collection Chardonnay",region:"Napa Valley",window:"now",type:"chard",badge:"Chardonnay",background:"The Cave Collection is Far Niente's library tier — wines held back and aged in their historic caves before release. Only available through the Cave Club membership, not on the open market. Far Niente, founded in 1885 and restored in 1979, has produced Chardonnay from Coombsville and Oakville estate vineyards since 1982. This 2022 vintage draws from Coombsville — a cool, fog-influenced sub-AVA east of Napa city with volcanic ash and gravelly loam soils.",notes:"Enchanting aromatics of citrus, white floral, honeydew melon, and nectarine, with sweet vanilla cream and elderflower. Exquisitely graceful mouthfeel — silky entry that builds to a long finish with luscious ripe pineapple and lingering citrus. Crisp minerality and juicy acidity provide excellent structure for graceful aging.",ratings:[{score:"94",source:"Wine Enthusiast"},{score:"92",source:"Wine Spectator"}],drink:"Now – 2027",special:true},
-  {vintage:2024,producer:"Far Niente",name:"Chardonnay",region:"Napa Valley",window:"now",type:"chard",badge:"Chardonnay",background:"Far Niente's flagship white has been a benchmark Napa Chardonnay since 1982. Sourced from estate vineyards in Coombsville — a protected, fog-cooled sub-AVA with volcanic ash soils that preserve acidity. 100% barrel fermented and aged in French oak. One of only two wines Far Niente produces, reflecting their focused approach to quality over quantity.",notes:"Richly aromatic with bright citrus, melon, and pear on the nose. Creamy, lush texture carrying tropical fruits, butter, toast, baked apples, vanilla, Bartlett pears, and almonds. Bold and full-bodied with a crisp thread of acidity that keeps the flavors energetic and fresh through a long, lingering finish.",ratings:[{score:"94",source:"Wine Enthusiast"},{score:"92",source:"Wine Spectator"}],drink:"Now – 2028"},
-  {vintage:2020,producer:"Lasseter Family",name:"Paysage",region:"Sonoma Valley",window:"now",type:"blend",badge:"Blend",background:"Named 'Paysage' — French for landscape painting — this is Lasseter's approachable, food-friendly red blend. Founded by John and Nancy Lasseter (John is the former Pixar and Disney creative chief), the winery is organically farmed on their estate in Glen Ellen, Sonoma Valley. Paysage is their entry into Bordeaux-style blending, designed to be enjoyed younger than their prestige Cabernet.",notes:"Merlot-led with Cabernet Sauvignon and Malbec. Soft and approachable with pure berry flavors — plum, red cherry, and blueberry — with a rich, supple mouthfeel and balanced acidity. Seamless and food-friendly, with a clean, mellow finish.",ratings:[],drink:"Now – 2026"},
-  {vintage:2021,producer:"Opus One",name:"Overture",region:"Oakville, Napa Valley",window:"now",type:"blend",badge:"Blend",background:"Historic milestone: the first-ever vintage-dated release of Overture, Opus One's second wine (previously released as non-vintage since 1993). Opus One was founded in 1979 as a joint venture between Robert Mondavi and Baron Philippe de Rothschild of Château Mouton Rothschild. The 2021 vintage was the second driest in Opus One's history, yielding lower-than-average but exceptionally concentrated fruit. Blend: 89% Cabernet Sauvignon, 4% Cabernet Franc, 4% Petit Verdot, 3% Merlot. Aged in 65% new French oak.",notes:"Fresh aromas of plum, blackberry, and cherry with dried rose petal, forest floor, and earthy minerality. Juicy and bright on the palate with black currant, blueberry, and wild strawberry. Velvety texture with powdery, chalky tannins. Subtle coffee and dark chocolate on the long finish.",ratings:[{score:"95",source:"Wine Advocate"},{score:"94",source:"Wine Spectator"},{score:"93",source:"Jane Anson"}],drink:"Now – 2036",special:true},
-  {vintage:2022,producer:"Bella Union",name:"La Gemma",region:"Napa Valley",window:"now",type:"blend",badge:"Blend",background:"Bella Union is Far Niente's Napa red-wine label. La Gemma — Italian for 'the gem' — is their prestige Bordeaux-style blend representing the best of their Napa fruit in a given vintage. The winery recently opened a dedicated facility in Rutherford.",notes:"A Bordeaux-style blend of Cabernet Sauvignon, Malbec, Merlot, Petit Verdot, and Cabernet Franc. Rich and layered with blackcurrants, plums, tobacco, graphite, and earthy minerality. Velvety tannins and a long, complex finish — more ambitious than their standard Cabernet.",ratings:[],drink:"Now – 2028"},
-  {vintage:2023,producer:"EnRoute",name:"Amber Ridge Vineyard Pinot Noir",region:"Russian River Valley",window:"mid",type:"pinot",badge:"Pinot Noir",background:"EnRoute is Far Niente's Sonoma Pinot Noir label. Amber Ridge is their estate vineyard in the warmer middle reach of the Russian River Valley on the Santa Rosa Plain. Planted with Pommard, Calera, and multiple Dijon clones using vertical trellising to concentrate fruit.",notes:"More body and darker fruit than the Northern Spy — structured and spice-driven with black cherry, dried plum, and a savory, earthy undercurrent. Wood spices and anise add complexity on the mid-palate, with polished tannins and a warm, spice-laced finish.",ratings:[{score:"94",source:"Wine Enthusiast (prior vintage)"}],drink:"2026 – 2031"},
-  {vintage:2023,producer:"Nickel & Nickel",name:"Quicksilver Vineyard Cabernet Sauvignon",region:"Rutherford, Napa Valley",window:"mid",type:"cab",badge:"Cabernet",background:"Nickel & Nickel was founded in 1997 with a singular focus: single-vineyard, single-varietal Cabernet Sauvignon from Napa's most distinctive sites. Quicksilver sits in the heart of Rutherford — known for its 'Rutherford Dust' quality in the tannins, warm days, cool nights, and well-drained benchland soils.",notes:"Juicy berries and ripe plums lifted by mountain thyme, lavender, and violets on the nose. Fully expressive on the palate with black currant, graphite, and cocoa layered over fine-grained tannins. Classic Rutherford depth and elegance.",ratings:[{score:"94",source:"Wine Enthusiast (2022)"},{score:"96",source:"James Suckling (2023)"}],drink:"2026 – 2031"},
-  {vintage:2023,producer:"Nickel & Nickel",name:"State Ranch Cabernet Sauvignon",region:"Yountville, Napa Valley",window:"mid",type:"cab",badge:"Cabernet",background:"State Ranch sits in Yountville — Napa's southernmost and coolest major Cab sub-AVA. The cooler climate produces Cab with gentler tannins and more immediate drinkability, while still offering good depth and structure for mid-term aging.",notes:"Full-bodied yet silken with rich chocolate, cassis, fruit liqueurs, coffee, and spices. Generous and enveloping with a mouthcoating texture. Best enjoyed with rich and savory foods or with a few more years of bottle age.",ratings:[{score:"93",source:"Wine Enthusiast (2022)"}],drink:"2025 – 2030"},
-  {vintage:2023,producer:"Nickel & Nickel",name:"Fog Break Vineyard Cabernet Sauvignon",region:"Atlas Peak, Napa Valley",window:"mid",type:"cab",badge:"Cabernet",background:"Fog Break sits high in the Atlas Peak AVA on Napa's eastern hillsides — thin volcanic soils, sun-drenched exposure, dramatic elevation. The vineyard takes its name from the fog line that forms in the valley below each morning. High-altitude growing extends hang time and creates the signature iron and graphite minerality not found in valley-floor Cabs.",notes:"Opens with violets, dark espresso, and eucalyptus. Concentrated black cherries, boysenberry, and mission figs with sage, graphite, and volcanic minerals. Big and firmly structured — Valrhona cocoa powder, tobacco, and basalt on the finish.",ratings:[{score:"97",source:"James Suckling (2021)"},{score:"94",source:"Wine Enthusiast (2021)"}],drink:"2027 – 2033"},
-  {vintage:2022,producer:"Williams Selyem",name:"Ferrington Vineyard Pinot Noir",region:"Anderson Valley",window:"mid",type:"pinot",badge:"Pinot Noir",background:"Williams Selyem has sourced from Kurt Schoeneman's Ferrington Vineyard in Boonville, Mendocino County, since 1997. Ferrington sits in the warmer 'deep end' of Anderson Valley, where large diurnal swings and a long growing season create wines of electric acidity and spice. The 2022 vintage was one of the driest first halves on record, concentrating flavors while preserving freshness.",notes:"Red currant and cranberry on an explosive nose with black cherry, anise, and clove. Bergamot, currant, and cranberry on the palate with refreshing tangerine tanginess. Electric, high-acid, spice-driven — completely different from Williams Selyem's Russian River wines. Tremendous aging potential.",ratings:[{score:"94",source:"Jeb Dunnuck"},{score:"92",source:"James Suckling"}],drink:"2025 – 2030"},
-  {vintage:2018,producer:"Far Niente",name:"Cave Collection Cabernet Sauvignon",region:"Oakville, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"The Cave Collection is Far Niente's rarest offering — library Cabernet held back and aged in their historic caves, then released years after the standard bottling. Not available on the open market; only through the Cave Club. The 2018 Napa vintage was outstanding — warm and even, producing wines of remarkable elegance and longevity. Blend: 90.7% Cabernet Sauvignon, 6.6% Petit Verdot, 2.7% Malbec. Aged 20 months in 70% new French oak from the Stelling Vineyard in Oakville.",notes:"Cedar, black cherries, cassis, and subtle sage on the nose. Fleshy and supple on the palate with integrated acidity — seamless, elegant, and thrilling rather than blockbuster. Ripe, building tannins on the finish with 20+ years of life ahead.",ratings:[{score:"95",source:"Wine Enthusiast"}],drink:"2026 – 2035",special:true},
-  {vintage:2023,producer:"Far Niente",name:"Cabernet Sauvignon",region:"Oakville, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"Far Niente's flagship Cabernet — their crown jewel since 1982. Sourced from estate vineyards in Oakville, one of Napa's most prestigious sub-AVAs, home to Screaming Eagle, Harlan, and Opus One. The 2023 vintage is considered one of Napa's strongest in recent memory with ideal growing conditions.",notes:"Classic Far Niente profile of blackcurrants, black cherry, new leather, tobacco leaf, flowers, and lead pencil. Beautifully structured with integrated acidity and ripe, building tannins. Made in a seamless, elegant style. Long, complex finish. Best from 2028 onward.",ratings:[{score:"95",source:"Wine Enthusiast (2018)"},{score:"94",source:"Wine Spectator (2022)"}],drink:"2028 – 2038"},
-  {vintage:2023,producer:"Nickel & Nickel",name:"C.C. Ranch Cabernet Sauvignon",region:"Rutherford, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"C.C. Ranch is one of Nickel & Nickel's most celebrated vineyard sites in Rutherford. The Ranch has been in the portfolio since the winery's founding and exemplifies the Rutherford benchland style — dense, concentrated, and structured for long aging.",notes:"Rich and chocolaty on the nose with deep, saturated black fruits. Blueberries, black cherries, and toasted oak on the palate — dense, concentrated, and powerful with fine-grained tannins. Lush berries robed in oak spices with powdery cocoa powder and pleasing mineral lines.",ratings:[{score:"95",source:"Wine Enthusiast (2021)"},{score:"93",source:"Wine Enthusiast (2022)"}],drink:"2027 – 2035"},
-  {vintage:2023,producer:"Nickel & Nickel",name:"Element 28 Cabernet Sauvignon",region:"Lake Hennessey, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"Named for nickel's position on the periodic table — element 28, a nod to founder Erik Nickel. The vineyard sits in the hills above Lake Hennessey on Napa's eastern side, farmed biodynamically. 100% Cabernet Sauvignon aged 18 months in French oak.",notes:"Black currants, spearmint, and cocoa on the nose. Structured and elegant on the palate with layered dark fruit, firm tannins, and a mineral backbone from the hillside soils. Biodynamic farming imparts a distinctive purity and precision.",ratings:[{score:"91–95",source:"Wine Enthusiast (prior vintages)"}],drink:"2027 – 2034"},
-  {vintage:2018,producer:"Lasseter Family",name:"Cabernet Sauvignon",region:"Moon Mountain, Sonoma",window:"long",type:"cab",badge:"Cabernet",background:"Grown on the dramatic volcanic terrain of Trinity Ridge Estate — nine acres of vines high atop Moon Mountain in Sonoma Valley at elevations up to 1,800 feet. Organically farmed and available only direct from the winery and select fine California restaurants. Founded by John Lasseter (Pixar/Disney) and his wife Nancy.",notes:"Aromas of cassis and graphite on the nose. The palate is brooding with deep, concentrated flavors of black plum, mocha, and dried herbs carrying through a long, velvety finish. Intense yet pure — volcanic soils give it a distinctive mineral lift and precision that sets it apart from valley-floor Cabs.",ratings:[{score:"97",source:"Jeb Dunnuck"}],drink:"2026 – 2033",special:true},
-  {vintage:2023,producer:"Nickel & Nickel",name:"Morisoli Vineyard Cabernet Sauvignon",region:"Rutherford, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"Nickel & Nickel's inaugural bottling from the historic Morisoli Vineyard — one of Rutherford's most storied sites. The Morisoli family, Swiss-Italian immigrants, have farmed this land on Niebaum Lane since 1902, now in its fourth and fifth generation. The vineyard has long supplied fruit to Etude and Sequoia Grove. This is N&N's first release from the site.",notes:"A steadily moving beam of cassis and plum fruit gilded with vibrant iris and violet notes. Classic Rutherford profile on the palate with the signature dusty, mineral-edged tannins known as 'Rutherford Dust.' Structured, focused, and built for the long haul.",ratings:[{score:"TBD",source:"Scores pending — 2023 vintage"}],drink:"2027 – 2036",special:true},
-  {vintage:2023,producer:"EnRoute",name:"Northern Spy Vineyard Pinot Noir",region:"Green Valley, Russian River Valley",window:"long",type:"pinot",badge:"Pinot Noir",background:"Northern Spy Vineyard was a former apple orchard groomed specifically for EnRoute — the name references the Northern Spy apple variety. It sits in Green Valley, the coolest and foggiest sub-AVA within Russian River Valley, on Goldridge sandy loam soils. The combination produces wines of exceptional elegance, silky texture, and age-worthiness.",notes:"Silky, elegant, and finesse-driven — the counterpart to Amber Ridge's darker style. Red fruits, floral notes, and a lifted aromatic quality. The Goldridge soils impart cool-climate precision and purity. Polished tannins and seamless acidity give this tremendous aging potential. Best from 2028 onward.",ratings:[{score:"95",source:"Wine Enthusiast (2022 vintage)"}],drink:"2028 – 2040"}
+  {id:'w01',vintage:2023,producer:"Littorai",name:"B.A. Thieriot Vineyard Chardonnay",region:"Sonoma Coast",window:"mid",type:"chard",badge:"Chardonnay",background:"Perched on a ridge 350 meters above Occidental, B.A. Thieriot is a cool, high-elevation site farmed organically and biodynamically with no irrigation — very low yields, intensely concentrated fruit. Ted Lemon founded Littorai in 1993 after training at Domaine Guy Roulot in Meursault; his Chardonnays are benchmarks for precision and terroir expression in California. Available only direct from the winery and on the mailing list.",notes:"Understated and elegant with subtle aromas of pear blossom, lychee, and yellow rose. More linear and acid-driven than other vintages — savory, saline, and umami on the palate with a mouthwatering, long finish. Bracing energy and purity. A wine that rewards patience.",ratings:[{score:"96",source:"Wine Advocate"}],drink:"2025 – 2033",qty:1},
+  {id:'w02',vintage:2022,producer:"Far Niente",name:"Cave Collection Chardonnay",region:"Napa Valley",window:"now",type:"chard",badge:"Chardonnay",background:"The Cave Collection is Far Niente's library tier — wines held back and aged in their historic caves before release. Only available through the Cave Club membership, not on the open market. Far Niente, founded in 1885 and restored in 1979, has produced Chardonnay from Coombsville and Oakville estate vineyards since 1982. This 2022 vintage draws from Coombsville — a cool, fog-influenced sub-AVA east of Napa city with volcanic ash and gravelly loam soils.",notes:"Enchanting aromatics of citrus, white floral, honeydew melon, and nectarine, with sweet vanilla cream and elderflower. Exquisitely graceful mouthfeel — silky entry that builds to a long finish with luscious ripe pineapple and lingering citrus. Crisp minerality and juicy acidity provide excellent structure for graceful aging.",ratings:[{score:"94",source:"Wine Enthusiast"},{score:"92",source:"Wine Spectator"}],drink:"Now – 2027",special:true},
+  {id:'w03',vintage:2024,producer:"Far Niente",name:"Chardonnay",region:"Napa Valley",window:"now",type:"chard",badge:"Chardonnay",background:"Far Niente's flagship white has been a benchmark Napa Chardonnay since 1982. Sourced from estate vineyards in Coombsville — a protected, fog-cooled sub-AVA with volcanic ash soils that preserve acidity. 100% barrel fermented and aged in French oak. One of only two wines Far Niente produces, reflecting their focused approach to quality over quantity.",notes:"Richly aromatic with bright citrus, melon, and pear on the nose. Creamy, lush texture carrying tropical fruits, butter, toast, baked apples, vanilla, Bartlett pears, and almonds. Bold and full-bodied with a crisp thread of acidity that keeps the flavors energetic and fresh through a long, lingering finish.",ratings:[{score:"94",source:"Wine Enthusiast"},{score:"92",source:"Wine Spectator"}],drink:"Now – 2028"},
+  {id:'w04',vintage:2020,producer:"Lasseter Family",name:"Paysage",region:"Sonoma Valley",window:"now",type:"blend",badge:"Blend",background:"Named 'Paysage' — French for landscape painting — this is Lasseter's approachable, food-friendly red blend. Founded by John and Nancy Lasseter (John is the former Pixar and Disney creative chief), the winery is organically farmed on their estate in Glen Ellen, Sonoma Valley. Paysage is their entry into Bordeaux-style blending, designed to be enjoyed younger than their prestige Cabernet.",notes:"Merlot-led with Cabernet Sauvignon and Malbec. Soft and approachable with pure berry flavors — plum, red cherry, and blueberry — with a rich, supple mouthfeel and balanced acidity. Seamless and food-friendly, with a clean, mellow finish.",ratings:[],drink:"Now – 2026"},
+  {id:'w05',vintage:2021,producer:"Opus One",name:"Overture",region:"Oakville, Napa Valley",window:"now",type:"blend",badge:"Blend",background:"Historic milestone: the first-ever vintage-dated release of Overture, Opus One's second wine (previously released as non-vintage since 1993). Opus One was founded in 1979 as a joint venture between Robert Mondavi and Baron Philippe de Rothschild of Château Mouton Rothschild. The 2021 vintage was the second driest in Opus One's history, yielding lower-than-average but exceptionally concentrated fruit. Blend: 89% Cabernet Sauvignon, 4% Cabernet Franc, 4% Petit Verdot, 3% Merlot. Aged in 65% new French oak.",notes:"Fresh aromas of plum, blackberry, and cherry with dried rose petal, forest floor, and earthy minerality. Juicy and bright on the palate with black currant, blueberry, and wild strawberry. Velvety texture with powdery, chalky tannins. Subtle coffee and dark chocolate on the long finish.",ratings:[{score:"95",source:"Wine Advocate"},{score:"94",source:"Wine Spectator"},{score:"93",source:"Jane Anson"}],drink:"Now – 2036",special:true},
+  {id:'w06',vintage:2022,producer:"Bella Union",name:"La Gemma",region:"Napa Valley",window:"now",type:"blend",badge:"Blend",background:"Bella Union is Far Niente's Napa red-wine label. La Gemma — Italian for 'the gem' — is their prestige Bordeaux-style blend representing the best of their Napa fruit in a given vintage. The winery recently opened a dedicated facility in Rutherford.",notes:"A Bordeaux-style blend of Cabernet Sauvignon, Malbec, Merlot, Petit Verdot, and Cabernet Franc. Rich and layered with blackcurrants, plums, tobacco, graphite, and earthy minerality. Velvety tannins and a long, complex finish — more ambitious than their standard Cabernet.",ratings:[],drink:"Now – 2028"},
+  {id:'w07',vintage:2023,producer:"EnRoute",name:"Amber Ridge Vineyard Pinot Noir",region:"Russian River Valley",window:"mid",type:"pinot",badge:"Pinot Noir",background:"EnRoute is Far Niente's Sonoma Pinot Noir label. Amber Ridge is their estate vineyard in the warmer middle reach of the Russian River Valley on the Santa Rosa Plain. Planted with Pommard, Calera, and multiple Dijon clones using vertical trellising to concentrate fruit.",notes:"More body and darker fruit than the Northern Spy — structured and spice-driven with black cherry, dried plum, and a savory, earthy undercurrent. Wood spices and anise add complexity on the mid-palate, with polished tannins and a warm, spice-laced finish.",ratings:[{score:"94",source:"Wine Enthusiast (prior vintage)"}],drink:"2026 – 2031"},
+  {id:'w08',vintage:2023,producer:"Nickel & Nickel",name:"Quicksilver Vineyard Cabernet Sauvignon",region:"Rutherford, Napa Valley",window:"mid",type:"cab",badge:"Cabernet",background:"Nickel & Nickel was founded in 1997 with a singular focus: single-vineyard, single-varietal Cabernet Sauvignon from Napa's most distinctive sites. Quicksilver sits in the heart of Rutherford — known for its 'Rutherford Dust' quality in the tannins, warm days, cool nights, and well-drained benchland soils.",notes:"Juicy berries and ripe plums lifted by mountain thyme, lavender, and violets on the nose. Fully expressive on the palate with black currant, graphite, and cocoa layered over fine-grained tannins. Classic Rutherford depth and elegance.",ratings:[{score:"94",source:"Wine Enthusiast (2022)"},{score:"96",source:"James Suckling (2023)"}],drink:"2026 – 2031"},
+  {id:'w09',vintage:2023,producer:"Nickel & Nickel",name:"State Ranch Cabernet Sauvignon",region:"Yountville, Napa Valley",window:"mid",type:"cab",badge:"Cabernet",background:"State Ranch sits in Yountville — Napa's southernmost and coolest major Cab sub-AVA. The cooler climate produces Cab with gentler tannins and more immediate drinkability, while still offering good depth and structure for mid-term aging.",notes:"Full-bodied yet silken with rich chocolate, cassis, fruit liqueurs, coffee, and spices. Generous and enveloping with a mouthcoating texture. Best enjoyed with rich and savory foods or with a few more years of bottle age.",ratings:[{score:"93",source:"Wine Enthusiast (2022)"}],drink:"2025 – 2030"},
+  {id:'w10',vintage:2023,producer:"Nickel & Nickel",name:"Fog Break Vineyard Cabernet Sauvignon",region:"Atlas Peak, Napa Valley",window:"mid",type:"cab",badge:"Cabernet",background:"Fog Break sits high in the Atlas Peak AVA on Napa's eastern hillsides — thin volcanic soils, sun-drenched exposure, dramatic elevation. The vineyard takes its name from the fog line that forms in the valley below each morning. High-altitude growing extends hang time and creates the signature iron and graphite minerality not found in valley-floor Cabs.",notes:"Opens with violets, dark espresso, and eucalyptus. Concentrated black cherries, boysenberry, and mission figs with sage, graphite, and volcanic minerals. Big and firmly structured — Valrhona cocoa powder, tobacco, and basalt on the finish.",ratings:[{score:"97",source:"James Suckling (2021)"},{score:"94",source:"Wine Enthusiast (2021)"}],drink:"2027 – 2033"},
+  {id:'w11',vintage:2022,producer:"Williams Selyem",name:"Ferrington Vineyard Pinot Noir",region:"Anderson Valley",window:"mid",type:"pinot",badge:"Pinot Noir",background:"Williams Selyem has sourced from Kurt Schoeneman's Ferrington Vineyard in Boonville, Mendocino County, since 1997. Ferrington sits in the warmer 'deep end' of Anderson Valley, where large diurnal swings and a long growing season create wines of electric acidity and spice. The 2022 vintage was one of the driest first halves on record, concentrating flavors while preserving freshness.",notes:"Red currant and cranberry on an explosive nose with black cherry, anise, and clove. Bergamot, currant, and cranberry on the palate with refreshing tangerine tanginess. Electric, high-acid, spice-driven — completely different from Williams Selyem's Russian River wines. Tremendous aging potential.",ratings:[{score:"94",source:"Jeb Dunnuck"},{score:"92",source:"James Suckling"}],drink:"2025 – 2030"},
+  {id:'w12',vintage:2018,producer:"Far Niente",name:"Cave Collection Cabernet Sauvignon",region:"Oakville, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"The Cave Collection is Far Niente's rarest offering — library Cabernet held back and aged in their historic caves, then released years after the standard bottling. Not available on the open market; only through the Cave Club. The 2018 Napa vintage was outstanding — warm and even, producing wines of remarkable elegance and longevity. Blend: 90.7% Cabernet Sauvignon, 6.6% Petit Verdot, 2.7% Malbec. Aged 20 months in 70% new French oak from the Stelling Vineyard in Oakville.",notes:"Cedar, black cherries, cassis, and subtle sage on the nose. Fleshy and supple on the palate with integrated acidity — seamless, elegant, and thrilling rather than blockbuster. Ripe, building tannins on the finish with 20+ years of life ahead.",ratings:[{score:"95",source:"Wine Enthusiast"}],drink:"2026 – 2035",special:true},
+  {id:'w13',vintage:2023,producer:"Far Niente",name:"Cabernet Sauvignon",region:"Oakville, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"Far Niente's flagship Cabernet — their crown jewel since 1982. Sourced from estate vineyards in Oakville, one of Napa's most prestigious sub-AVAs, home to Screaming Eagle, Harlan, and Opus One. The 2023 vintage is considered one of Napa's strongest in recent memory with ideal growing conditions.",notes:"Classic Far Niente profile of blackcurrants, black cherry, new leather, tobacco leaf, flowers, and lead pencil. Beautifully structured with integrated acidity and ripe, building tannins. Made in a seamless, elegant style. Long, complex finish. Best from 2028 onward.",ratings:[{score:"95",source:"Wine Enthusiast (2018)"},{score:"94",source:"Wine Spectator (2022)"}],drink:"2028 – 2038"},
+  {id:'w14',vintage:2023,producer:"Nickel & Nickel",name:"C.C. Ranch Cabernet Sauvignon",region:"Rutherford, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"C.C. Ranch is one of Nickel & Nickel's most celebrated vineyard sites in Rutherford. The Ranch has been in the portfolio since the winery's founding and exemplifies the Rutherford benchland style — dense, concentrated, and structured for long aging.",notes:"Rich and chocolaty on the nose with deep, saturated black fruits. Blueberries, black cherries, and toasted oak on the palate — dense, concentrated, and powerful with fine-grained tannins. Lush berries robed in oak spices with powdery cocoa powder and pleasing mineral lines.",ratings:[{score:"95",source:"Wine Enthusiast (2021)"},{score:"93",source:"Wine Enthusiast (2022)"}],drink:"2027 – 2035"},
+  {id:'w15',vintage:2023,producer:"Nickel & Nickel",name:"Element 28 Cabernet Sauvignon",region:"Lake Hennessey, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"Named for nickel's position on the periodic table — element 28, a nod to founder Erik Nickel. The vineyard sits in the hills above Lake Hennessey on Napa's eastern side, farmed biodynamically. 100% Cabernet Sauvignon aged 18 months in French oak.",notes:"Black currants, spearmint, and cocoa on the nose. Structured and elegant on the palate with layered dark fruit, firm tannins, and a mineral backbone from the hillside soils. Biodynamic farming imparts a distinctive purity and precision.",ratings:[{score:"91–95",source:"Wine Enthusiast (prior vintages)"}],drink:"2027 – 2034"},
+  {id:'w16',vintage:2018,producer:"Lasseter Family",name:"Cabernet Sauvignon",region:"Moon Mountain, Sonoma",window:"long",type:"cab",badge:"Cabernet",background:"Grown on the dramatic volcanic terrain of Trinity Ridge Estate — nine acres of vines high atop Moon Mountain in Sonoma Valley at elevations up to 1,800 feet. Organically farmed and available only direct from the winery and select fine California restaurants. Founded by John Lasseter (Pixar/Disney) and his wife Nancy.",notes:"Aromas of cassis and graphite on the nose. The palate is brooding with deep, concentrated flavors of black plum, mocha, and dried herbs carrying through a long, velvety finish. Intense yet pure — volcanic soils give it a distinctive mineral lift and precision that sets it apart from valley-floor Cabs.",ratings:[{score:"97",source:"Jeb Dunnuck"}],drink:"2026 – 2033",special:true},
+  {id:'w17',vintage:2023,producer:"Nickel & Nickel",name:"Morisoli Vineyard Cabernet Sauvignon",region:"Rutherford, Napa Valley",window:"long",type:"cab",badge:"Cabernet",background:"Nickel & Nickel's inaugural bottling from the historic Morisoli Vineyard — one of Rutherford's most storied sites. The Morisoli family, Swiss-Italian immigrants, have farmed this land on Niebaum Lane since 1902, now in its fourth and fifth generation. The vineyard has long supplied fruit to Etude and Sequoia Grove. This is N&N's first release from the site.",notes:"A steadily moving beam of cassis and plum fruit gilded with vibrant iris and violet notes. Classic Rutherford profile on the palate with the signature dusty, mineral-edged tannins known as 'Rutherford Dust.' Structured, focused, and built for the long haul.",ratings:[{score:"TBD",source:"Scores pending — 2023 vintage"}],drink:"2027 – 2036",special:true},
+  {id:'w18',vintage:2023,producer:"EnRoute",name:"Northern Spy Vineyard Pinot Noir",region:"Green Valley, Russian River Valley",window:"long",type:"pinot",badge:"Pinot Noir",background:"Northern Spy Vineyard was a former apple orchard groomed specifically for EnRoute — the name references the Northern Spy apple variety. It sits in Green Valley, the coolest and foggiest sub-AVA within Russian River Valley, on Goldridge sandy loam soils. The combination produces wines of exceptional elegance, silky texture, and age-worthiness.",notes:"Silky, elegant, and finesse-driven — the counterpart to Amber Ridge's darker style. Red fruits, floral notes, and a lifted aromatic quality. The Goldridge soils impart cool-climate precision and purity. Polished tannins and seamless acidity give this tremendous aging potential. Best from 2028 onward.",ratings:[{score:"95",source:"Wine Enthusiast (2022 vintage)"}],drink:"2028 – 2040"}
 ];
 
 // ─── STATE ───────────────────────────────────────────────────────────────────
@@ -1589,39 +1566,36 @@ let previewData = null;
 // ─── RENDER ──────────────────────────────────────────────────────────────────
 function getBadgeClass(t) { return {cab:'badge-cab',pinot:'badge-pinot',chard:'badge-chard',blend:'badge-blend'}[t]||''; }
 
-function createCard(w, idx) {
-  const star = w.special ? '<span class="special-dot"></span>' : '';
+function createRow(w) {
+  const star = w.special ? '<span class="row-special" title="Special bottle"></span>' : '';
   const qty = w.qty || 1;
+  const id = w.id;
   const ratings = w.ratings && w.ratings.length
-    ? `<div class="detail-label">Scores</div><div class="ratings-row">${w.ratings.map(r=>`<div class="rating-chip"><span class="rating-score">${r.score}</span><span class="rating-source">${r.source}</span></div>`).join('')}</div>`
+    ? `<div class="detail-label">Scores</div><div class="ratings-row">${w.ratings.map(r=>`<div class="rating-chip"><span class="rating-score">${esc(r.score)}</span><span class="rating-source">${esc(r.source)}</span></div>`).join('')}</div>`
     : '';
-  const bg = w.background ? `<div class="detail-label">Background</div><p class="detail-text">${w.background}</p>` : '';
-  return `<div class="wine-card ${w.window}" data-type="${w.type}" data-window="${w.window}" data-idx="${idx}" onclick="toggleCard(this)">
-    <div class="card-top">
-      <span class="wine-vintage">${w.vintage}</span>
-      <span class="wine-badge ${getBadgeClass(w.type)}">${w.badge}</span>
+  const bg = w.background ? `<div class="detail-label">Background</div><p class="detail-text">${esc(w.background)}</p>` : '';
+  return `<div class="wine-row ${esc(w.window)}" data-id="${esc(id)}" onclick="toggleRow(this)">
+    <span class="row-vintage">${esc(String(w.vintage))}</span>
+    <span class="wine-badge ${getBadgeClass(w.type)}">${esc(w.badge)}</span>
+    <div class="row-name">
+      <div class="row-producer">${esc(w.producer)}</div>
+      <div class="row-wine">${esc(w.name)}${star}</div>
     </div>
-    <div class="wine-producer">${w.producer}</div>
-    <div class="wine-name">${w.name}${star}</div>
-    <div class="wine-region-tag">${w.region}</div>
-    <div class="card-footer">
-      <span class="drink-pill">${w.drink}</span>
-      <div class="card-qty-controls" onclick="event.stopPropagation()">
-        <button class="card-qty-btn" onclick="changeWineQty(event,${idx},-1)">−</button>
-        <span class="card-qty-num">${qty}</span>
-        <button class="card-qty-btn" onclick="changeWineQty(event,${idx},1)">+</button>
-      </div>
-      <button class="card-remove-btn" onclick="deleteWine(event,${idx})" title="Remove from cellar">
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 2l7 7M9 2L2 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
+    <span class="row-region">${esc(w.region)}</span>
+    <span class="row-drink">${esc(w.drink)}</span>
+    <div class="row-controls" onclick="event.stopPropagation()">
+      <button class="row-qty-btn" onclick="changeWineQty(event,'${esc(id)}',-1)">−</button>
+      <span class="row-qty-num">${qty}</span>
+      <button class="row-qty-btn" onclick="changeWineQty(event,'${esc(id)}',1)">+</button>
     </div>
+    <button class="row-remove" onclick="deleteWine(event,'${esc(id)}')" title="Remove from cellar">✕</button>
     <div class="wine-details">
       <div class="detail-divider"></div>
       ${bg}
       <div class="detail-label">Tasting Notes</div>
-      <p class="detail-text">${w.notes}</p>
+      <p class="detail-text">${esc(w.notes)}</p>
       ${ratings}
-      <div class="drink-row"><span class="drink-label">Drink</span><span class="drink-range">${w.drink}</span></div>
+      <div class="drink-row"><span class="drink-label">Drink</span><span class="drink-range">${esc(w.drink)}</span></div>
     </div>
   </div>`;
 }
@@ -1629,11 +1603,11 @@ function createCard(w, idx) {
 function renderWines(filter = 'all') {
   currentFilter = filter;
   const g = {now:[], mid:[], long:[]};
-  wines.forEach((w, i) => {
-    if (filter === 'special') { if (w.special) g[w.window].push(createCard(w,i)); return; }
+  wines.forEach(w => {
+    if (filter === 'special') { if (w.special) g[w.window].push(createRow(w)); return; }
     const typeMatch = ['cab','pinot','chard','blend'].includes(filter) ? w.type === filter : true;
     const windowMatch = ['now','mid','long'].includes(filter) ? w.window === filter : true;
-    if (typeMatch && windowMatch) g[w.window].push(createCard(w,i));
+    if (typeMatch && windowMatch) g[w.window].push(createRow(w));
   });
   ['now','mid','long'].forEach(wn => {
     document.getElementById(`grid-${wn}`).innerHTML = g[wn].join('');
@@ -1663,31 +1637,35 @@ function updateStats() {
 }
 
 // ─── QTY CHANGE ──────────────────────────────────────────────────────────────
-function changeWineQty(e, idx, delta) {
+function changeWineQty(e, id, delta) {
   e.stopPropagation();
-  wines[idx].qty = Math.max(1, (wines[idx].qty || 1) + delta);
-  const card = document.querySelector(`.wine-card[data-idx="${idx}"]`);
-  if (card) card.querySelector('.card-qty-num').textContent = wines[idx].qty;
+  const w = wines.find(x => x.id === id);
+  if (!w) return;
+  w.qty = Math.max(1, (w.qty || 1) + delta);
+  const row = document.querySelector(`.wine-row[data-id="${id}"]`);
+  if (row) row.querySelector('.row-qty-num').textContent = w.qty;
   updateStats();
   ['now','mid','long'].forEach(wn => {
     const countEl = document.getElementById(`count-${wn}`);
-    const total = wines.filter(w => w.window === wn).reduce((s,w) => s + (w.qty||1), 0);
+    const total = wines.filter(x => x.window === wn).reduce((s,x) => s + (x.qty||1), 0);
     if (countEl && countEl.textContent) countEl.textContent = `${total} bottle${total !== 1 ? 's' : ''}`;
   });
   persist();
 }
 
-// ─── CARD TOGGLE ─────────────────────────────────────────────────────────────
-function toggleCard(card) {
-  const was = card.classList.contains('expanded');
-  document.querySelectorAll('.wine-card.expanded').forEach(c => c.classList.remove('expanded'));
-  if (!was) card.classList.add('expanded');
+// ─── ROW TOGGLE ──────────────────────────────────────────────────────────────
+function toggleRow(row) {
+  const was = row.classList.contains('expanded');
+  document.querySelectorAll('.wine-row.expanded').forEach(r => r.classList.remove('expanded'));
+  if (!was) row.classList.add('expanded');
 }
 
 // ─── DELETE ──────────────────────────────────────────────────────────────────
-function deleteWine(e, idx) {
+function deleteWine(e, id) {
   e.stopPropagation();
   if (!confirm('Remove this bottle from your cellar?')) return;
+  const idx = wines.findIndex(w => w.id === id);
+  if (idx === -1) return;
   wines.splice(idx, 1);
   renderWines(currentFilter);
   updateMapPins();
@@ -1757,37 +1735,16 @@ function resetModal() {
 }
 
 // ─── AI ROUTER ───────────────────────────────────────────────────────────────
-// Routes to Netlify/Gemini when hosted, Anthropic directly when local/preview
 async function callAI({ system, prompt, maxTokens = 1000 }) {
-  const isNetlify = window.location.hostname.includes('netlify.app') ||
-                    window.location.hostname.includes('netlify.com');
-
-  if (isNetlify) {
-    // Call our Netlify proxy function → Gemini
-    const res = await fetch('/.netlify/functions/claude', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ system, prompt, maxTokens })
-    });
-    if (!res.ok) throw new Error(`Proxy error: ${res.status}`);
-    const data = await res.json();
-    return data.text;
-  } else {
-    // Direct Anthropic call (local / Claude.ai preview)
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: maxTokens,
-        system,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    if (!res.ok) throw new Error(`Anthropic error: ${res.status}`);
-    const data = await res.json();
-    return data.content?.map(c => c.text || '').join('') || '';
-  }
+  const res = await fetch('/.netlify/functions/claude', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ system, prompt, maxTokens })
+  });
+  if (!res.ok) throw new Error(`AI proxy error ${res.status}`);
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data.text;
 }
 
 // ─── AI SEARCH ───────────────────────────────────────────────────────────────
@@ -1832,9 +1789,11 @@ If vintage is not specified, use a recent notable vintage. Make reasonable infer
     const text = response;
     
     // Clean and parse JSON
-    const clean = text.replace(/```json|```/g, '').trim();
+    const clean = text.replace(/```json[\s\S]*?```|```/g, '').trim();
     const wine = JSON.parse(clean);
-    
+    if (!validateWineAI(wine)) throw new Error('Unexpected response structure');
+    wine.vintage = Number(wine.vintage) || new Date().getFullYear();
+
     previewData = wine;
     showPreview(wine);
     populateForm(wine);
@@ -1912,6 +1871,7 @@ function addBottle() {
   const badgeMap = {cab:'Cabernet',pinot:'Pinot Noir',chard:'Chardonnay',blend:'Blend'};
   
   const newWine = {
+    id: uid(),
     vintage,
     producer,
     name,
@@ -1935,7 +1895,7 @@ function addBottle() {
   
   // Flash the new card briefly
   setTimeout(() => {
-    const firstCard = document.querySelector(`#grid-${newWine.window} .wine-card`);
+    const firstCard = document.querySelector(`#grid-${newWine.window} .wine-row`);
     if (firstCard) {
       firstCard.style.transition = 'box-shadow 0.4s, border-color 0.4s';
       firstCard.style.boxShadow = '0 0 0 3px rgba(122,48,16,0.2)';
@@ -2220,6 +2180,7 @@ function addSessionToShortlist() {
       existing.qty = w.qty;
     } else {
       wishlist.push({
+        id: uid(),
         producer: list.producer,
         name: w.name,
         vintage: w.vintage || new Date().getFullYear(),
@@ -2253,11 +2214,11 @@ function addSessionToShortlist() {
 
 // ─── WISHLIST DATA ────────────────────────────────────────────────────────────
 let wishlist = [
-  { producer:"Williams Selyem", name:"Westside Road Neighbors Pinot Noir", vintage:2024, type:"pinot", badge:"Pinot Noir", region:"Russian River Valley", price:90, qty:3, source:"Williams Selyem — Spring 2026" },
-  { producer:"Williams Selyem", name:"Olivet Lane Vineyard Pinot Noir",    vintage:2024, type:"pinot", badge:"Pinot Noir", region:"Russian River Valley", price:90, qty:1, source:"Williams Selyem — Spring 2026" },
-  { producer:"Williams Selyem", name:"Lewis MacGregor Estate Pinot Noir",  vintage:2023, type:"pinot", badge:"Pinot Noir", region:"Russian River Valley", price:125, qty:1, source:"Williams Selyem — Spring 2026" },
-  { producer:"Williams Selyem", name:"Heintz Vineyard Chardonnay",         vintage:2024, type:"chard", badge:"Chardonnay", region:"Russian River Valley", price:68, qty:1, source:"Williams Selyem — Spring 2026" },
-  { producer:"Williams Selyem", name:"Drake Estate Vineyard Chardonnay",   vintage:2024, type:"chard", badge:"Chardonnay", region:"Russian River Valley", price:68, qty:1, source:"Williams Selyem — Spring 2026" },
+  { id:'wl1', producer:"Williams Selyem", name:"Westside Road Neighbors Pinot Noir", vintage:2024, type:"pinot", badge:"Pinot Noir", region:"Russian River Valley", price:90, qty:3, source:"Williams Selyem — Spring 2026" },
+  { id:'wl2', producer:"Williams Selyem", name:"Olivet Lane Vineyard Pinot Noir",    vintage:2024, type:"pinot", badge:"Pinot Noir", region:"Russian River Valley", price:90, qty:1, source:"Williams Selyem — Spring 2026" },
+  { id:'wl3', producer:"Williams Selyem", name:"Lewis MacGregor Estate Pinot Noir",  vintage:2023, type:"pinot", badge:"Pinot Noir", region:"Russian River Valley", price:125, qty:1, source:"Williams Selyem — Spring 2026" },
+  { id:'wl4', producer:"Williams Selyem", name:"Heintz Vineyard Chardonnay",         vintage:2024, type:"chard", badge:"Chardonnay", region:"Russian River Valley", price:68, qty:1, source:"Williams Selyem — Spring 2026" },
+  { id:'wl5', producer:"Williams Selyem", name:"Drake Estate Vineyard Chardonnay",   vintage:2024, type:"chard", badge:"Chardonnay", region:"Russian River Valley", price:68, qty:1, source:"Williams Selyem — Spring 2026" },
 ];
 
 function renderWishlist() {
@@ -2268,43 +2229,39 @@ function renderWishlist() {
     return;
   }
 
-  // Group by source
   const groups = {};
-  wishlist.forEach((w, i) => {
-    if (!groups[w.source]) groups[w.source] = [];
-    groups[w.source].push({...w, idx: i});
-  });
+  wishlist.forEach(w => { if (!groups[w.source]) groups[w.source] = []; groups[w.source].push(w); });
 
   content.innerHTML = Object.entries(groups).map(([source, items]) => `
     <div class="source-group">
       <div class="source-header">
         <span class="source-label">From</span>
-        <span class="source-name">${source}</span>
+        <span class="source-name">${esc(source)}</span>
         <span class="source-count">${items.reduce((s,w)=>s+w.qty,0)} bottles · $${items.reduce((s,w)=>s+w.price*w.qty,0).toLocaleString()}</span>
       </div>
       <div class="wishlist-table">
         ${items.map(w => `
-          <div class="wish-row" data-idx="${w.idx}">
-            <div class="wish-vintage">${w.vintage}</div>
+          <div class="wish-row">
+            <div class="wish-vintage">${esc(String(w.vintage))}</div>
             <div class="wish-info">
-              <div class="wish-name">${w.producer} ${w.name}</div>
+              <div class="wish-name">${esc(w.producer)} ${esc(w.name)}</div>
               <div class="wish-sub">
-                <span class="wish-badge ${getBadgeClass(w.type)}">${w.badge}</span>
-                ${w.region}
+                <span class="wish-badge ${getBadgeClass(w.type)}">${esc(w.badge)}</span>
+                ${esc(w.region)}
               </div>
             </div>
             <div class="wish-price">$${w.price} ea</div>
             <div class="wish-qty">
-              <button class="qty-btn" onclick="changeQty(${w.idx},-1)">−</button>
+              <button class="qty-btn" onclick="changeQty('${esc(w.id)}',-1)">−</button>
               <span class="qty-num">${w.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${w.idx},1)">+</button>
+              <button class="qty-btn" onclick="changeQty('${esc(w.id)}',1)">+</button>
             </div>
             <div class="wish-actions">
-              <button class="wish-btn wish-btn-add" onclick="moveTocellar(${w.idx})">
+              <button class="wish-btn wish-btn-add" onclick="moveTocellar('${esc(w.id)}')">
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1v9M1 5.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 Add to Cellar
               </button>
-              <button class="wish-btn wish-btn-remove" onclick="removeFromWishlist(${w.idx})">Remove</button>
+              <button class="wish-btn wish-btn-remove" onclick="removeFromWishlist('${esc(w.id)}')">Remove</button>
             </div>
           </div>
         `).join('')}
@@ -2334,13 +2291,17 @@ function updateWishSummary() {
   }
 }
 
-function changeQty(idx, delta) {
-  wishlist[idx].qty = Math.max(1, wishlist[idx].qty + delta);
+function changeQty(id, delta) {
+  const w = wishlist.find(x => x.id === id);
+  if (!w) return;
+  w.qty = Math.max(1, w.qty + delta);
   renderWishlist();
   persist();
 }
 
-function removeFromWishlist(idx) {
+function removeFromWishlist(id) {
+  const idx = wishlist.findIndex(x => x.id === id);
+  if (idx === -1) return;
   wishlist.splice(idx, 1);
   renderWishlist();
   persist();
@@ -2371,8 +2332,9 @@ function updateMapPins() {
   });
 }
 
-function moveTocellar(idx) {
-  const w = wishlist[idx];
+function moveTocellar(id) {
+  const w = wishlist.find(x => x.id === id);
+  if (!w) return;
   const windowMap = { pinot:'mid', chard:'now', cab:'long', blend:'mid' };
   const drinkMap = {
     pinot: `${w.vintage + 2} – ${w.vintage + 7}`,
@@ -2383,6 +2345,7 @@ function moveTocellar(idx) {
   const badgeMap = {cab:'Cabernet',pinot:'Pinot Noir',chard:'Chardonnay',blend:'Blend'};
 
   wines.unshift({
+    id: uid(),
     vintage: w.vintage,
     producer: w.producer,
     name: w.name,
@@ -2398,6 +2361,7 @@ function moveTocellar(idx) {
     special: false
   });
 
+  const idx = wishlist.findIndex(x => x.id === id);
   wishlist.splice(idx, 1);
   renderWishlist();
   renderWines(currentFilter);
@@ -2433,12 +2397,16 @@ function showToast(msg) {
 // ─── PERSISTENCE ──────────────────────────────────────────────────────────────
 const STORAGE_KEYS = { wines: 'cuvee_wines', wishlist: 'cuvee_wishlist', lists: 'cuvee_lists' };
 
+let _persistTimer;
 function persist() {
-  try {
-    localStorage.setItem(STORAGE_KEYS.wines,    JSON.stringify(wines));
-    localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
-    localStorage.setItem(STORAGE_KEYS.lists,    JSON.stringify(mailingLists.map(l => ({ id: l.id, history: l.history, currentRelease: l.currentRelease }))));
-  } catch(e) { console.warn('Could not save to localStorage:', e); }
+  clearTimeout(_persistTimer);
+  _persistTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.wines,    JSON.stringify(wines));
+      localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+      localStorage.setItem(STORAGE_KEYS.lists,    JSON.stringify(mailingLists.map(l => ({ id: l.id, history: l.history, currentRelease: l.currentRelease }))));
+    } catch(e) { console.warn('Could not save to localStorage:', e); }
+  }, 300);
 }
 
 function loadPersistedData() {
@@ -2446,11 +2414,9 @@ function loadPersistedData() {
     const savedWines = localStorage.getItem(STORAGE_KEYS.wines);
     if (savedWines) {
       const parsed = JSON.parse(savedWines);
-      // Merge: keep saved wines, but add any hardcoded wines not already present
       const defaultWines = [...wines];
       wines.length = 0;
-      parsed.forEach(w => wines.push(w));
-      // Add any hardcoded wines missing from saved data (new additions)
+      parsed.forEach(w => { if (!w.id) w.id = uid(); wines.push(w); });
       defaultWines.forEach(dw => {
         const exists = wines.some(w => w.producer === dw.producer && w.name === dw.name && w.vintage === dw.vintage);
         if (!exists) wines.push(dw);
@@ -2459,7 +2425,7 @@ function loadPersistedData() {
     const savedWishlist = localStorage.getItem(STORAGE_KEYS.wishlist);
     if (savedWishlist) {
       wishlist.length = 0;
-      JSON.parse(savedWishlist).forEach(w => wishlist.push(w));
+      JSON.parse(savedWishlist).forEach(w => { if (!w.id) w.id = uid(); wishlist.push(w); });
     }
     const savedLists = localStorage.getItem(STORAGE_KEYS.lists);
     if (savedLists) {
@@ -2475,7 +2441,8 @@ function loadPersistedData() {
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
-wines.forEach(w => { if (!w.qty) w.qty = 1; });
+wines.forEach(w => { if (!w.qty) w.qty = 1; if (!w.id) w.id = uid(); });
+wishlist.forEach(w => { if (!w.id) w.id = uid(); });
 loadPersistedData();
 renderWines();
 renderWishlist();
